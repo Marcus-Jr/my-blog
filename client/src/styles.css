@@ -304,6 +304,99 @@ a:hover .cover img, .cover:hover img { transform: scale(1.05); }
 .preview-bar { background: var(--lima); border-bottom: var(--line); padding: 12px 24px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .preview-frame { margin: 0 auto; border-inline: var(--line); background: var(--white); transition: max-width 300ms var(--ease); }
 
+/* ===== Correções de responsividade ===== */
+html, body { overflow-x: clip; } /* evita rolagem lateral sem quebrar position: sticky */
+.display, .h1, .h2, .h3, .prose { overflow-wrap: break-word; hyphens: auto; }
+.d-xl { font-size: clamp(38px, 9vw, 120px); }
+.d-l { font-size: clamp(32px, 6vw, 72px); }
+
+/* Menu mobile: fechado não recebe foco nem fica visível */
+@media (max-width: 900px) {
+  .nav { visibility: hidden; transition: transform 300ms var(--ease), visibility 0s 300ms; overflow-y: auto; }
+  .nav.open { visibility: visible; transition: transform 300ms var(--ease), visibility 0s; }
+  .nav a { font-size: clamp(32px, 10vw, 44px); }
+  .logo { font-size: 18px; }
+}
+
+/* Home: capa do hero não vaza para fora da tela */
+@media (max-width: 900px) {
+  .hero .cover { overflow: hidden; }
+  .hero .cover.empty::before { left: 0; bottom: 0; }
+}
+
+/* Categorias em telas pequenas: nome + contagem empilhados, seta à direita */
+@media (max-width: 700px) {
+  .cats a { grid-template-columns: 1fr auto; gap: 4px 16px; }
+  .cats a .h1 { grid-column: 1; grid-row: 1; }
+  .cats a .label:nth-child(3) { grid-column: 1; grid-row: 2; }
+  .cats a .arrow { grid-column: 2; grid-row: 1 / span 2; }
+  .row-item { grid-template-columns: 40px 1fr; gap: 14px; }
+  .row-item .n { font-size: 24px; }
+}
+
+/* Lista de artigos em telas médias */
+@media (max-width: 1100px) and (min-width: 901px) {
+  .list-row { grid-template-columns: 70px 200px 1fr auto; gap: 24px; }
+  .list-row .day { font-size: 44px; }
+}
+@media (max-width: 900px) {
+  .list-row:hover { padding-inline: 0; }
+  .page-title { padding-block: 40px 24px; }
+  .toolbar .input { min-width: 0; flex-basis: 100%; }
+  .toolbar .select { width: 100%; }
+}
+
+/* Leitura */
+@media (max-width: 1100px) { .article-body { gap: 32px; } }
+@media (max-width: 700px) {
+  .article-head { padding-top: 40px; gap: 18px; }
+  .article-cover { padding-bottom: 32px; }
+  .prose p, .prose li { font-size: 18px; }
+  .prose h2 { font-size: 27px; }
+  .prose h3 { font-size: 22px; }
+  .prose blockquote { font-size: 21px; padding-left: 18px; border-left-width: 6px; }
+  .prose li { grid-template-columns: 28px 1fr; gap: 10px; }
+  .prose ol li::before { width: 26px; height: 26px; }
+  .prose figure.w-small, .prose figure.w-medium { max-width: 100%; }
+  .code pre { font-size: 13px; padding-inline: 16px; }
+  .code header { padding-inline: 16px; }
+  .related { padding-block: 56px; }
+  .share a, .share button { width: 44px; height: 44px; }
+}
+
+/* Sobre */
+.about-hero { grid-template-columns: 400px 1fr; }
+.about-hero .photo { position: relative; }
+.about-cols { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 72px; border-top: var(--line); }
+.stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 32px; }
+.cta-end { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+@media (max-width: 900px) {
+  .about-hero { grid-template-columns: 1fr; }
+  .about-hero .photo { max-width: 360px; width: 100%; }
+  .about-cols { grid-template-columns: 1fr; gap: 32px; }
+}
+
+/* Rodapé */
+.footer-brand { font-size: clamp(28px, 8vw, 40px) !important; }
+@media (max-width: 800px) { .site-footer .cols > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 420px) { .site-footer .cols { grid-template-columns: 1fr; gap: 28px; } .site-footer { padding-top: 48px; } }
+
+/* Autor (home) */
+@media (max-width: 900px) { .author-block .photo { width: 100%; } }
+
+/* Admin */
+@media (max-width: 560px) {
+  .stats { grid-template-columns: 1fr; } .stats > div { border-right: 0; } .stats strong { font-size: 44px; }
+  .admin main { padding-block: 24px; }
+  .modal { padding: 24px; }
+  .toast { left: 16px; right: 16px; bottom: 16px; }
+  .ed-bar { padding: 12px 16px; }
+}
+@media (max-width: 1000px) { .toolbar-ed { top: 0; } }
+
+/* iOS: campos com fonte < 16px causam zoom automático */
+@media (max-width: 900px) { .input, .select, .textarea, .search input { font-size: 16px; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

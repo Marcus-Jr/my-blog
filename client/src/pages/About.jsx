@@ -4,7 +4,7 @@ import { author } from '../content/author.js';
 export default function About() {
   return (
     <>
-      <section className="hero" style={{ gridTemplateColumns: '400px 1fr' }}>
+      <section className="hero about-hero">
         <div className="photo">{author.photo ? <img src={author.photo} alt={author.name} /> : <span className="label">[ foto ]</span>}</div>
         <div style={{ display: 'grid', gap: 24 }}>
           <span className="label">Sobre o autor</span>
@@ -17,7 +17,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,420px) 1fr', gap: 72, borderTop: 'var(--line)' }}>
+      <section className="section about-cols">
         <div><h2 className="display d-l">Atuação</h2><p className="lead" style={{ marginTop: 20 }}>{author.area}</p></div>
         <div>
           <span className="label">Interesses profissionais</span>
@@ -29,7 +29,7 @@ export default function About() {
 
       <section className="section dark on-dark">
         <h2 className="display d-l" style={{ marginBottom: 40 }}>Tecnologias e <span style={{ color: 'var(--lima)' }}>especialidades</span></h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 32 }}>
+        <div className="stack-grid">
           {Object.entries(author.stack).map(([g, items]) => (
             <div key={g}>
               <h3 className="label" style={{ color: 'var(--lima)', borderBottom: '3px solid var(--lima)', paddingBottom: 10 }}>{g}</h3>
@@ -39,7 +39,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
+      <section className="section cta-end">
         <h2 className="display d-xl">Vamos conversar?</h2>
         <Link className="btn" to="/artigos">Ler os artigos →</Link>
       </section>
