@@ -1,88 +1,222 @@
-# Blog Marcus Everton
+# Blog Pessoal
 
-Plataforma editorial com **Node.js + Express** (API), **React + Vite** (site e painel) e **PostgreSQL** (pronto para **Supabase**).
-Paleta: verde-lima `#00DD00`, branco e preto.
+Uma plataforma de publicação de artigos voltada à tecnologia, programação, desenvolvimento de software e inovação. O projeto foi desenvolvido com uma arquitetura separando frontend e backend, utilizando React, Node.js, Express e PostgreSQL.
 
-## Como funciona o acesso
+**Acesse:** [marcusjr-blog.vercel.app](https://marcusjr-blog.vercel.app/)
 
-| Endereço | Quem acessa |
-|---|---|
-| `/`, `/artigos`, `/artigos/:slug`, `/sobre` | Qualquer pessoa, **sem login** |
-| `/admin/login` | Rota separada de login (não há link para ela no site público) |
-| `/admin`, `/admin/artigos`, `/admin/artigos/novo`, `/admin/artigos/:id` | Só administrador logado |
+## Sobre o projeto
 
-Não existe cadastro público. O administrador é criado por linha de comando (passo 4).
+O objetivo do projeto é construir um espaço para compartilhar conhecimentos, experiências e conteúdos relacionados à tecnologia, além de aplicar conceitos de desenvolvimento web, integração com banco de dados, autenticação e arquitetura de aplicações.
 
-## Estrutura
+A plataforma conta com uma área pública para leitura dos artigos e um painel administrativo para gerenciamento dos conteúdos.
 
+## Funcionalidades
+
+### Área pública
+- Visualização de artigos publicados.
+- Navegação entre categorias.
+- Exibição de informações sobre os artigos.
+- Acesso aos conteúdos completos.
+- Interface responsiva.
+
+### Painel administrativo
+- Autenticação de administrador.
+- Gerenciamento de artigos.
+- Criação, edição e publicação de conteúdos.
+- Organização de artigos por categorias.
+- Upload de imagens.
+- Gerenciamento de conteúdo por meio de uma interface administrativa.
+
+## Tecnologias utilizadas
+
+### Frontend
+- **React** — construção da interface.
+- **Vite** — ferramenta de desenvolvimento e build.
+- **React Router** — gerenciamento de rotas.
+- **JavaScript** — lógica e interatividade.
+
+### Backend
+- **Node.js** — ambiente de execução.
+- **Express** — estruturação da API REST.
+- **PostgreSQL** — banco de dados relacional.
+- **JWT** — autenticação baseada em tokens.
+- **bcryptjs** — proteção de senhas.
+- **Multer** — processamento de uploads.
+- **Zod** — validação de dados.
+
+### Infraestrutura
+- **Supabase** — banco de dados PostgreSQL e armazenamento de arquivos.
+- **Vercel** — hospedagem e deploy da aplicação.
+- **Git e GitHub** — versionamento e gerenciamento do código.
+
+## Arquitetura do projeto
+
+A aplicação possui frontend e backend organizados separadamente.
+
+```text
+blog/
+├── api/
+│   └── index.js
+│
+├── client/
+│   ├── public/
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.js
+│
+├── server/
+│   ├── scripts/
+│   │   └── create-admin.js
+│   └── src/
+│       ├── routes/
+│       ├── config.js
+│       └── index.js
+│
+├── database/
+│   ├── schema.sql
+│   └── seed.sql
+│
+├── .env.example
+├── .gitignore
+├── package.json
+└── vercel.json
 ```
-api/index.js          entrada serverless do Vercel (usa o app Express)
-server/src            API: auth, rotas públicas, admin, upload, validação
-server/scripts        create-admin.js, migrate.js
-database/schema.sql   tabelas, índices, busca, RLS e bucket do Supabase
-database/seed.sql     as 7 categorias iniciais
-client/src            site React (páginas, componentes, editor)
-client/src/content/author.js   textos da página "Sobre" (edite aqui)
+
+## Executando localmente
+
+### Pré-requisitos
+
+Antes de começar, você precisará ter instalado:
+
+- Node.js 18 ou superior.
+- npm.
+- Git.
+- Uma conta no Supabase.
+
+### 1. Clone o repositório
+
+```bash
+git clone https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git
 ```
 
-## Tabelas (PostgreSQL)
+Entre na pasta:
 
-`admins`, `categories`, `tags`, `articles` (conteúdo em JSONB + busca `tsvector`), `article_tags`, `media`.
-O conteúdo do artigo é uma lista de blocos (parágrafo, título, citação, lista, imagem, código, tabela), então dá para colocar imagens em qualquer posição.
+```bash
+cd SEU_REPOSITORIO
+```
 
-## 1. Rodar localmente
+### 2. Instale as dependências
+
+Instale as dependências do backend e da raiz:
 
 ```bash
 npm install
-npm --prefix client install
-cp .env.example .env        # preencha o .env (veja abaixo)
-npm run db:migrate          # cria tabelas e categorias
-npm run create-admin        # cria o administrador (usa ADMIN_* do .env)
-npm run dev                 # API em :3001 e site em http://localhost:5173
 ```
 
-Painel: http://localhost:5173/admin/login
+Instale as dependências do frontend:
 
-Sem Supabase configurado, em desenvolvimento as imagens são salvas na pasta `uploads/`.
+```bash
+npm --prefix client install
+```
 
-## 2. Configurar o Supabase
+### 3. Configure as variáveis de ambiente
 
-1. Crie um projeto em supabase.com.
-2. **Banco:** em *Project Settings → Database*, copie a *Connection string* (use o **Transaction pooler**, porta 6543, no Vercel) e coloque em `DATABASE_URL`.
-3. Rode o esquema: `npm run db:migrate` (ou cole `database/schema.sql` e depois `seed.sql` no *SQL Editor*).
-   O esquema já ativa RLS (só conteúdo publicado é legível pela chave pública) e cria o bucket público `media`.
-4. **Imagens:** em *Project Settings → API*, copie a URL e a **service_role key** para `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`.
-   A service role key fica **só no servidor**, nunca no frontend.
-5. Rode `npm run create-admin` e depois **apague `ADMIN_PASSWORD` do `.env`**.
+Crie um arquivo `.env` na raiz do projeto:
 
-O plano gratuito do Supabase não faz backup automático: exporte o banco de vez em quando.
+```bash
+cp .env.example .env
+```
 
-## 3. Deploy no Vercel
+Preencha as variáveis de acordo com as configurações do seu ambiente.
 
-1. Suba o projeto no GitHub e importe no Vercel (o `vercel.json` já está pronto).
-2. Em *Settings → Environment Variables* cadastre: `NODE_ENV=production`, `CLIENT_ORIGIN` (ex.: `https://seu-site.vercel.app`), `JWT_SECRET`, `DATABASE_URL`, `DATABASE_SSL=true`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_BUCKET=media`.
-3. Faça o deploy. Site e API ficam no mesmo domínio, então o cookie de login funciona sem configuração extra.
+```env
+NODE_ENV=development
 
-O plano Hobby do Vercel é para uso pessoal e não comercial.
+PORT=3000
 
-## Segurança do login de administrador
+CLIENT_ORIGIN=http://localhost:5173
 
-- Senha com **bcrypt (custo 12)**; o criador de admin exige 12+ caracteres com maiúscula, minúscula e número.
-- Sessão em **cookie httpOnly + SameSite=Strict + Secure** (o JavaScript do navegador não lê o token), expira em 8 h.
-- **Limite de tentativas** por IP (10 a cada 15 min) e **bloqueio da conta por 15 min** após 5 erros.
-- Mensagem de erro genérica e tempo de resposta igualado (não revela se o e-mail existe).
-- **Proteção contra CSRF:** toda escrita exige o cabeçalho `X-Requested-With` e a origem do site.
-- Todas as rotas `/api/admin/*` exigem sessão válida; o frontend também protege `/admin/*`.
-- Entrada validada com **zod**; conteúdo renderizado pelo React (sem HTML cru), links só `http(s)`/`mailto`.
-- Upload: só JPG/PNG/WEBP/GIF, verificados pelos bytes do arquivo, até 8 MB; SVG é bloqueado.
-- `helmet` (CSP e cabeçalhos de segurança); erros internos nunca vazam detalhes.
-- A página de login tem `noindex` para não aparecer em buscadores.
+JWT_SECRET=sua_chave_secreta_com_pelo_menos_32_caracteres
 
-## Uso do editor
+DATABASE_URL=sua_connection_string_postgresql
 
-Em `/admin/artigos/novo`: escreva o título, adicione blocos pela barra (parágrafo, título, lista, citação, **imagem**, código, tabela) e mova ou exclua cada bloco passando o mouse. Negrito, itálico e link funcionam no texto selecionado. Rascunhos são salvos automaticamente a cada 20 s. Use **Visualizar** (desktop, tablet, mobile), depois **Publicar** ou **Agendar**.
+DATABASE_SSL=true
 
-## O que ainda é seu para preencher
+SUPABASE_URL=https://seu-projeto.supabase.co
 
-- Textos, foto e links em `client/src/content/author.js`.
-- Foto: coloque o arquivo em `client/public/` e informe o caminho em `photo`.
+SUPABASE_SERVICE_ROLE_KEY=sua_service_role_key
+
+SUPABASE_BUCKET=media
+
+ADMIN_NAME=Administrador
+
+ADMIN_EMAIL=admin@exemplo.com
+
+ADMIN_PASSWORD=sua_senha_segura
+```
+
+**Importante:** os valores acima são exemplos. Utilize as credenciais do seu próprio projeto Supabase. Nunca compartilhe ou envie o arquivo `.env` para o GitHub.
+
+A chave `SUPABASE_SERVICE_ROLE_KEY` deve permanecer exclusivamente no backend.
+
+### 4. Configure o banco de dados
+
+No painel do Supabase, configure o banco PostgreSQL e execute os scripts SQL disponíveis na pasta `database`, caso ainda não tenham sido aplicados.
+
+Em seguida, execute as migrações:
+
+```bash
+npm run db:migrate
+```
+
+### 5. Crie o administrador
+
+Para criar o usuário administrador, execute:
+
+```bash
+npm run create-admin
+```
+
+O script utiliza as informações administrativas configuradas no arquivo `.env`.
+
+### 6. Inicie a aplicação
+
+Execute:
+
+```bash
+npm run dev
+```
+
+Esse comando inicia simultaneamente o servidor backend e o ambiente de desenvolvimento do frontend.
+
+O frontend estará disponível no endereço:
+
+```text
+http://localhost:5173
+```
+
+## Scripts disponíveis
+
+| Comando | Descrição |
+|---|---|
+| `npm run dev` | Inicia frontend e backend simultaneamente. |
+| `npm run dev:server` | Inicia o backend em modo de desenvolvimento. |
+| `npm run dev:client` | Inicia o frontend com Vite. |
+| `npm run build` | Instala as dependências do frontend e gera a versão de produção. |
+| `npm start` | Inicia o servidor backend. |
+| `npm run db:migrate` | Executa as migrações do banco de dados. |
+| `npm run create-admin` | Cria o usuário administrador. |
+
+## Banco de dados e armazenamento
+
+O projeto utiliza o Supabase como infraestrutura de dados.
+
+- PostgreSQL para persistência das informações.
+- Supabase Storage para armazenamento de imagens.
+- Variáveis de ambiente para gerenciamento das credenciais de conexão.
+
+## Deploy
+
+A aplicação está preparada para publicação na Vercel.
+
+O arquivo `vercel.json
